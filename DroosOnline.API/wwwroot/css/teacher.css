@@ -1,0 +1,762 @@
+/* ============================================================
+   DroosOnline – Teacher Dashboard CSS (teacher.css)
+   ============================================================ */
+
+/* ─── Layout ─────────────────────────────────────────────── */
+.teacher-page {
+    min-height: calc(100vh - var(--navbar-height));
+    background: var(--color-bg);
+    padding-bottom: var(--space-16);
+}
+
+/* ─── Banner ─────────────────────────────────────────────── */
+.teacher-banner {
+    background: var(--gradient-hero);
+    padding: var(--space-10) 0 var(--space-16);
+    position: relative;
+    overflow: hidden;
+}
+
+.teacher-banner::before {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(124, 58, 237, .28) 0%, transparent 70%);
+    top: -120px;
+    right: -80px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.teacher-banner__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+}
+
+.teacher-banner__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.teacher-banner__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .15);
+    border: 3px solid rgba(255, 255, 255, .3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    color: white;
+    flex-shrink: 0;
+}
+
+.teacher-banner__hello {
+    color: rgba(255, 255, 255, .6);
+    font-size: var(--text-sm);
+    margin-bottom: 2px;
+}
+
+.teacher-banner__name {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-extrabold);
+    color: white;
+    letter-spacing: -.02em;
+}
+
+.teacher-banner__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: var(--radius-full);
+    padding: 3px var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    color: rgba(255, 255, 255, .85);
+    margin-top: var(--space-2);
+}
+
+/* ─── Stats ──────────────────────────────────────────────── */
+.teacher-stats-wrap {
+    margin-top: calc(-1 * var(--space-10));
+    position: relative;
+    z-index: 10;
+    margin-bottom: var(--space-10);
+}
+
+.teacher-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-5);
+}
+
+/* reuse stat-card from dashboard.css */
+
+/* ─── Main Two-column Grid ───────────────────────────────── */
+.teacher-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+.teacher-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-4));
+}
+
+/* ─── Section ────────────────────────────────────────────── */
+.teacher-section {
+    margin-bottom: var(--space-10);
+}
+
+.teacher-section__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.teacher-section__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.teacher-section__icon {
+    width: 36px;
+    height: 36px;
+    background: var(--gradient-soft);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+/* ─── Course Management Cards ────────────────────────────── */
+.teacher-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+}
+
+.teacher-course-card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: var(--transition-base);
+    display: flex;
+    flex-direction: column;
+}
+
+.teacher-course-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(79, 70, 229, .15);
+    transform: translateY(-3px);
+}
+
+.teacher-course-card__thumb {
+    aspect-ratio: 16/7;
+    background: var(--gradient-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.teacher-course-card__status {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    padding: 3px var(--space-3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+}
+
+.teacher-course-card__status--published {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.teacher-course-card__status--draft {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.teacher-course-card__body {
+    padding: var(--space-4) var(--space-5);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.teacher-course-card__title {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+    line-height: var(--leading-snug);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.teacher-course-card__meta {
+    display: flex;
+    gap: var(--space-4);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+.teacher-course-card__price {
+    font-weight: var(--weight-bold);
+    color: var(--color-primary);
+    font-size: var(--text-sm);
+}
+
+.teacher-course-card__footer {
+    padding: var(--space-3) var(--space-5);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg);
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.teacher-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    border: 1.5px solid var(--color-border);
+    background: white;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.teacher-action-btn:hover {
+    background: var(--color-surface-2);
+    color: var(--color-primary);
+    border-color: var(--color-primary-light);
+}
+
+.teacher-action-btn--primary {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+.teacher-action-btn--primary:hover {
+    opacity: .9;
+    transform: scale(1.03);
+    color: white;
+}
+
+.teacher-action-btn--danger:hover {
+    background: #fee2e2;
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+/* ─── Modal ──────────────────────────────────────────────── */
+.t-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 40, .6);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+.t-modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.t-modal {
+    background: white;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(.95) translateY(10px);
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.t-modal-overlay.open .t-modal {
+    transform: scale(1) translateY(0);
+}
+
+.t-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+}
+
+.t-modal__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+}
+
+.t-modal__close {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--color-surface-2);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    transition: var(--transition-fast);
+}
+
+.t-modal__close:hover {
+    background: var(--color-border);
+    color: var(--color-text);
+}
+
+.t-modal__body {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.t-modal__footer {
+    padding: var(--space-5) var(--space-6);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    gap: var(--space-3);
+    justify-content: flex-end;
+    background: var(--color-bg);
+    border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+}
+
+/* ─── Form elements inside modal ─────────────────────────── */
+.t-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.t-form-label {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+}
+
+.t-form-input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.t-form-input:focus {
+    border-color: var(--color-primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, .08);
+}
+
+.t-form-input.error {
+    border-color: var(--color-danger);
+}
+
+.t-form-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.t-form-select {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239d99bd' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    transition: var(--transition-fast);
+}
+
+.t-form-select:focus {
+    border-color: var(--color-primary);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, .08);
+}
+
+.t-field-error {
+    font-size: var(--text-xs);
+    color: var(--color-danger);
+    min-height: 16px;
+}
+
+/* ─── File Upload Zone ───────────────────────────────────── */
+.t-upload-zone {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-base);
+    background: var(--color-bg);
+    position: relative;
+}
+
+.t-upload-zone:hover,
+.t-upload-zone.drag-over {
+    border-color: var(--color-primary);
+    background: rgba(79, 70, 229, .03);
+}
+
+.t-upload-zone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.t-upload-zone__icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-3);
+    display: block;
+    opacity: .6;
+}
+
+.t-upload-zone__text {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+}
+
+.t-upload-zone__sub {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+.t-upload-file-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.t-upload-file-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    color: var(--color-text);
+}
+
+.t-upload-file-item__icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.t-upload-file-item__name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.t-upload-file-item__size {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.t-upload-file-remove {
+    color: var(--color-danger);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+/* ─── Quiz Builder ───────────────────────────────────────── */
+.t-quiz-question-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.t-quiz-question-item {
+    background: var(--color-bg);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.t-quiz-question-item__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    background: white;
+    border-bottom: 1px solid var(--color-border);
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition-fast);
+}
+
+.t-quiz-question-item__head:hover {
+    background: var(--color-surface-2);
+}
+
+.t-quiz-question-item__num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.t-quiz-question-item__text {
+    flex: 1;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.t-quiz-question-item__body {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.t-quiz-answer-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.t-quiz-correct-radio {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-success);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ─── Students table ─────────────────────────────────────── */
+.t-students-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+}
+
+.t-students-table th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.t-students-table th:first-child {
+    border-radius: var(--radius-md) 0 0 0;
+}
+
+.t-students-table th:last-child {
+    border-radius: 0 var(--radius-md) 0 0;
+}
+
+.t-students-table td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    vertical-align: middle;
+}
+
+.t-students-table tr:last-child td {
+    border-bottom: none;
+}
+
+.t-students-table tr:hover td {
+    background: rgba(79, 70, 229, .02);
+}
+
+.t-student-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    flex-shrink: 0;
+}
+
+/* ─── AI Quiz Badge ──────────────────────────────────────── */
+.t-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    border-radius: var(--radius-full);
+    padding: 2px var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: .02em;
+}
+
+/* ─── Empty state ────────────────────────────────────────── */
+.t-empty {
+    text-align: center;
+    padding: var(--space-12) var(--space-6);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-xl);
+    background: white;
+}
+
+.t-empty__icon {
+    font-size: 3rem;
+    opacity: .45;
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.t-empty h3 {
+    font-size: var(--text-lg);
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+}
+
+.t-empty p {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-5);
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .teacher-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .teacher-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .teacher-sidebar {
+        position: static;
+    }
+
+    .teacher-courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .teacher-banner {
+        padding: var(--space-8) 0 var(--space-12);
+    }
+
+    .teacher-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-4);
+    }
+
+    .t-modal {
+        max-width: 100%;
+        max-height: 95vh;
+        border-radius: var(--radius-xl);
+    }
+}
